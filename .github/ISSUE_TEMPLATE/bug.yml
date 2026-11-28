@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a reproducible problem
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include secrets or private data. Report vulnerabilities through the security policy.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What happened, and how can we reproduce it?
+      description: Include what you expected and the smallest steps that reproduce the issue.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include app or commit version, OS, architecture, and installation method as applicable.
+    validations:
+      required: true
