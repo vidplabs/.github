@@ -15,8 +15,14 @@ Open the **Security and quality** tab for the affected project and choose
 - [Vidp security](https://github.com/vidplabs/vidp/security)
 - [Vingine security](https://github.com/vidplabs/vingine/security)
 
-If you are unsure which project is affected, start with Vidp. Do not post
-security details in public issues, discussions, or pull requests.
+For the **Homebrew tap** (`vidplabs/homebrew-vidp`), the **website**
+(`vidplabs/vidplabs.github.io`), or reports that affect multiple repositories,
+use [Vidp security](https://github.com/vidplabs/vidp/security) and choose
+**Report a vulnerability**. Name the affected repository and include any
+relevant cask version, website URL, or commit. The Vidp form is also the
+fallback if you are unsure where the issue belongs.
+
+Do not post security details in public issues, discussions, or pull requests.
 
 Include the affected project and version, your macOS version if relevant,
 the impact, and enough context for us to investigate. Remove secrets and
