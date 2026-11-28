@@ -9,10 +9,11 @@ releases and prerelease builds are not supported.
 
 ## Reporting a vulnerability
 
-Use GitHub's private vulnerability reporting feature:
+Open the **Security and quality** tab for the affected project and choose
+**Report a vulnerability**:
 
-- [Report a vulnerability in Vidp](https://github.com/vidplabs/vidp/security/advisories/new)
-- [Report a vulnerability in Vingine](https://github.com/vidplabs/vingine/security/advisories/new)
+- [Vidp security](https://github.com/vidplabs/vidp/security)
+- [Vingine security](https://github.com/vidplabs/vingine/security)
 
 If you are unsure which project is affected, start with Vidp. Do not post
 security details in public issues, discussions, or pull requests.
