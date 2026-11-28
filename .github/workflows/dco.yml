@@ -1,0 +1,72 @@
+name: DCO sign-off
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: DCO sign-off
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Explain the automation exemption
+        if: >-
+          github.event.pull_request.user.type == 'Bot' &&
+          contains(fromJSON('["dependabot[bot]","github-actions[bot]","vidp-release-bot[bot]"]'), github.event.pull_request.user.login)
+        run: echo "DCO sign-off is not required for this allowlisted automation PR."
+
+      - name: Check out PR history without storing credentials
+        if: >-
+          ${{ !(github.event.pull_request.user.type == 'Bot' &&
+          contains(fromJSON('["dependabot[bot]","github-actions[bot]","vidp-release-bot[bot]"]'), github.event.pull_request.user.login)) }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify each PR commit has its author's sign-off
+        if: >-
+          ${{ !(github.event.pull_request.user.type == 'Bot' &&
+          contains(fromJSON('["dependabot[bot]","github-actions[bot]","vidp-release-bot[bot]"]'), github.event.pull_request.user.login)) }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          def git(*args, data=None):
+              return subprocess.check_output(["git", *args], input=data)
+
+          base, head = (os.environ[name] for name in ("BASE_SHA", "HEAD_SHA"))
+          if not all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in (base, head)):
+              sys.exit("DCO check must run in a pull-request context with valid SHAs.")
+
+          failures = []
+          commits = git("rev-list", f"{base}..{head}").splitlines()
+          for raw_sha in commits:
+              sha = raw_sha.decode("ascii")
+              raw = git("show", "-s", "--format=%an <%ae>%x00%B", sha)
+              identity, message = raw.split(b"\x00", 1)
+              trailers = git("interpret-trailers", "--parse", data=message)
+              signoffs = [
+                  value.strip()
+                  for line in trailers.splitlines()
+                  for key, _, value in [line.partition(b":")]
+                  if key.lower() == b"signed-off-by"
+              ]
+              if identity not in signoffs:
+                  failures.append(sha)
+
+          if failures:
+              print("These commits need a Signed-off-by trailer matching their author:")
+              print("\n".join(failures))
+              sys.exit("Use git commit --signoff with your own name and email.")
+          print(f"Checked {len(commits)} pull-request commit(s).")
+          PY
