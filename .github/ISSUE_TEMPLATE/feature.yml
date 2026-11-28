@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a concrete improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What change would you like to see?
+      description: Include alternatives or trade-offs if you have considered them.
+    validations:
+      required: true
