@@ -1,6 +1,6 @@
 # Vidp Labs
 
-We build **Vidp**, an open-source macOS video player powered by [libmpv](https://github.com/mpv-player/mpv).
+We build **Vidp**, a macOS video player with source available on GitHub powered by [libmpv](https://github.com/mpv-player/mpv).
 
 ## Projects
 
